@@ -154,7 +154,7 @@
       "scripts": [
         "/assets/js/subnav.js?v=20260605-rail-current",
         "/site-header.js?v=20261022-writing-menu",
-        "/site-i18n.js?v=20261022-writing-menu",
+        "/site-i18n.js?v=20261122-statement",
         "/fluid-renderer.js?v=20260611-ripple-v7",
         "/press-hover.js?v=20260616-genai"
       ],
