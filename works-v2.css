@@ -834,3 +834,105 @@ html.sn-ripple-filter-on .wk2-panels { filter: url(#snWebglRippleDisplace); }
     grid-template-columns: 1fr;
   }
 }
+
+/* Phones: compact catalogue controls (2026-10-30, Shavonne). The tab bar used
+   to stack into five rows of tabs and filters (about 260px) and stay pinned
+   under the fixed header, so it covered close to half the screen while
+   scrolling. On phones it now sits in the page flow (desktop and tablet keep
+   the sticky bar), the five tabs form one 3 + 2 block without the numbers,
+   and the three filters share a single row (all labels fit in full from
+   360px wide). Scoped under .wk2-catalog so it outranks the base rules
+   whatever order the build bundles the CSS in. */
+@media (max-width: 760px) {
+  .wk2-catalog .wk2-tabbar,
+  .wk2-catalog .wk2-tabbar.is-stuck {
+    position: relative;
+    top: auto;
+    gap: 8px;
+    padding: 0;
+    margin-bottom: 20px;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .wk2-catalog .wk2-tabbar .wk2-tabs {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    overflow: visible;
+    row-gap: 0;
+  }
+  .wk2-catalog .wk2-tab {
+    grid-column: span 2;
+    justify-content: center;
+    min-height: 38px;
+    min-width: 0;
+    margin: 0 0 0 -1px;
+    padding: 0 6px;
+    font-size: 14px;
+  }
+  .wk2-catalog .wk2-tab:nth-child(1),
+  .wk2-catalog .wk2-tab:nth-child(4) { margin-left: 0; }
+  .wk2-catalog .wk2-tab:nth-child(n+4) {
+    grid-column: span 3;
+    margin-top: -1px;
+  }
+  .wk2-catalog .wk2-tab .wk2-tab-num { display: none; }
+
+  .wk2-catalog .wk2-filters {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 6px;
+  }
+  .wk2-catalog .wk2-filter { display: block; min-width: 0; }
+  .wk2-catalog .wk2-filter select {
+    width: 100%;
+    min-width: 0;
+    min-height: 38px;
+    padding: 0 20px 0 8px;
+    letter-spacing: 0;
+    text-overflow: ellipsis;
+  }
+  .wk2-catalog .wk2-filter::after { right: 8px; }
+  .wk2-catalog .wk2-filter-clear {
+    grid-column: 1 / -1;
+    justify-self: end;
+    padding: 2px 0;
+  }
+}
+
+/* Phones: two works per row (2026-11-01, Shavonne). One full-width tile per
+   screen meant scrolling past every work one at a time. Same thumbnails as
+   desktop (square for single works, editions, commissions and available,
+   4:3 for projects), just smaller, so nothing new is cropped. The year moves
+   under the title because a half-width column is too narrow to share a line.
+   Scoped under .wk2-catalog so it outranks the single-column rule above it. */
+@media (max-width: 760px) {
+  .wk2-catalog .wk2-grid--projects,
+  .wk2-catalog .wk2-grid--single,
+  .wk2-catalog .wk2-grid--editions,
+  .wk2-catalog .wk2-grid--commissions,
+  .wk2-catalog .wk2-grid--available {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 10px;
+  }
+  .wk2-catalog .wk2-tile { gap: 8px; }
+  .wk2-catalog .wk2-tile-meta {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+  .wk2-catalog .wk2-tile-title,
+  .wk2-catalog .wk2-grid .wk2-tile-title {
+    font-size: 13px;
+    line-height: 1.3;
+  }
+  .wk2-catalog .wk2-tile-year {
+    grid-column: 1 / -1;
+    font-size: 10px;
+  }
+  .wk2-catalog .wk2-tile-medium {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+  .wk2-catalog .wk2-tile-foot { flex-wrap: wrap; gap: 4px 8px; }
+}
