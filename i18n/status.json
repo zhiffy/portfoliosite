@@ -53,15 +53,15 @@
   },
   "works": {
     "en": {
-      "hash": "30a282f2f8ac1e8b"
+      "hash": "69c05e09dc129966"
     },
     "zh-Hans": {
       "status": "machine",
-      "src": "30a282f2f8ac1e8b"
+      "src": "69c05e09dc129966"
     },
     "zh-Hant": {
       "status": "machine",
-      "src": "30a282f2f8ac1e8b"
+      "src": "69c05e09dc129966"
     }
   },
   "unsilvered": {
@@ -339,15 +339,15 @@
   },
   "journal": {
     "en": {
-      "hash": "20ecf23888182cae"
+      "hash": "5d2ffa9f0cc1e542"
     },
     "zh-Hans": {
       "status": "machine",
-      "src": "20ecf23888182cae"
+      "src": "5d2ffa9f0cc1e542"
     },
     "zh-Hant": {
       "status": "machine",
-      "src": "20ecf23888182cae"
+      "src": "5d2ffa9f0cc1e542"
     }
   },
   "there-is-no-universal-user": {
@@ -365,15 +365,15 @@
   },
   "newsletters": {
     "en": {
-      "hash": "00a92caa27437ebf"
+      "hash": "e5301f9787534d92"
     },
     "zh-Hans": {
       "status": "machine",
-      "src": "00a92caa27437ebf"
+      "src": "e5301f9787534d92"
     },
     "zh-Hant": {
       "status": "machine",
-      "src": "00a92caa27437ebf"
+      "src": "e5301f9787534d92"
     }
   },
   "a-mirror-that-leaves-you-out": {
