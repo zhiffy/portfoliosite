@@ -1,5 +1,20 @@
 [
   {
+    "match": "d-arts.cn/article/article_info/key/MTIxNjQzNTU0MzSEuX2tr3bKcw",
+    "preview": "/assets/meet-eva-here/02-hello-eva-3.webp",
+    "status": "curated-fallback"
+  },
+  {
+    "match": "thepaper.cn/newsDetail_forward_34452717",
+    "preview": "/assets/meet-eva-here/02-hello-eva-3.webp",
+    "status": "curated-fallback"
+  },
+  {
+    "match": "grazia.sg/culture/shavonne-wong-after-ophelia-ai-art-singapore-digital-artwork",
+    "preview": "/assets/after-ophelia/01-ophelia-reassembled-print.webp",
+    "status": "curated-fallback"
+  },
+  {
     "match": "zaobao.com.sg/lifestyle/tech-science/story20261011-9790383",
     "preview": "/assets/press/zaobao/zaobao-print-original-640.webp",
     "status": "original-capture"

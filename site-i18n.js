@@ -77,7 +77,7 @@
     'home.about.fullLink': 'Full about ->',
     'home.about.highlights': 'Selected highlights',
     'home.about.recognition': 'Recognition',
-    'home.about.recognitionValue': 'Forbes 30 Under 30 Asia - Arts / Prestige 40 Under 40',
+    'home.about.recognitionValue': '.ART Award, Art on Tezos Prize / Forbes 30 Under 30 Asia - Arts / Prestige 40 Under 40',
     'home.about.shownAt': 'Shown at',
     'home.about.shownAtValue': 'ArtScience Museum / Venice Biennale / Paris Photo / ART SG / Taipei Dangdai',
     'home.about.brandProjects': 'Brand projects',

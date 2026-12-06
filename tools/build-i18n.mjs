@@ -32,6 +32,7 @@ const cfg = JSON.parse(readFileSync(path.join(I18N, 'config.json'), 'utf8'));
 
 const PERSON = {
   '@type': 'Person',
+  '@id': 'https://www.shavonnewong.art/#person',
   name: 'Shavonne Wong',
   url: cfg.origin + '/',
   image: cfg.profilePhoto,
@@ -45,7 +46,13 @@ const PERSON = {
     'https://x.com/shavonnewong_',
     'https://sg.linkedin.com/in/shavonnew',
     'https://ocula.com/artists/shavonne-wong/',
-    'https://seafocus.sg/artists/shavonne-wong/'
+    'https://seafocus.sg/artists/shavonne-wong/',
+    'https://www.wikidata.org/wiki/Q134954476'
+  ],
+  award: [
+    'Art on Tezos Prize, .ART Award (2026)',
+    'Prestige 40 Under 40 (2023)',
+    'Forbes 30 Under 30 Asia, Arts (2020)'
   ]
 };
 
