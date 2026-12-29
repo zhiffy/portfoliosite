@@ -3,7 +3,8 @@
 /works/ /works.html 200!
 /works/available/ /works-available.html 200
 /works/unsilvered/ /unsilvered.html 200
-/works/unsilvered/book/ /unsilvered-booking.html 200
+# The 2 October 2026 booking page is retired (event over); send it to the work page.
+/works/unsilvered/book/ /works/unsilvered/ 301!
 /works/conditional/ /works/unsilvered/ 301!
 /works/conditional/zh-hans/ /works/unsilvered/zh-hans/ 301!
 /works/conditional/zh-hant/ /works/unsilvered/zh-hant/ 301!
@@ -37,7 +38,7 @@
 /works.html /works/ 301!
 /works-available.html /works/available/ 301!
 /unsilvered.html /works/unsilvered/ 301!
-/unsilvered-booking.html /works/unsilvered/book/ 301!
+/unsilvered-booking.html /works/unsilvered/ 301!
 /conditional.html /works/unsilvered/ 301!
 /conditional-zh-hans.html /works/unsilvered/zh-hans/ 301!
 /conditional-zh-hant.html /works/unsilvered/zh-hant/ 301!
