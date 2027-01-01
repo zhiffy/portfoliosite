@@ -27,10 +27,6 @@
       "destination": "/unsilvered.html"
     },
     {
-      "source": "/works/unsilvered/book/",
-      "destination": "/unsilvered-booking.html"
-    },
-    {
       "source": "/works/after-ophelia/",
       "destination": "/after-ophelia.html"
     },
@@ -360,6 +356,16 @@
     }
   ],
   "redirects": [
+    {
+      "source": "/works/unsilvered/book/",
+      "destination": "/works/unsilvered/",
+      "permanent": true
+    },
+    {
+      "source": "/unsilvered-booking.html",
+      "destination": "/works/unsilvered/",
+      "permanent": true
+    },
     {
       "source": "/writing/",
       "destination": "/journal/",

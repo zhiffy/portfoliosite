@@ -18,6 +18,12 @@
 }
 .sn-hero-cred strong { color: var(--text-2); font-weight: 600; }
 .sn-hero-type-invert .sn-hero-cred { display: none !important; }
+/* Current-showing line under the credentials. Same quiet metadata style;
+   the link carries a single hairline underline so it reads as clickable. */
+.sn-hero-onview { margin-top: 8px; color: var(--text-2); }
+.sn-hero-onview a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--hairline-strong); }
+.sn-hero-onview a:hover, .sn-hero-onview a:focus-visible { text-decoration-color: currentColor; }
+.sn-hero-onview[hidden] { display: none !important; }
 
 @media (min-width: 901px) {
   /* Vertical mode hero == horizontal mode hero: the work keeps its 16:9

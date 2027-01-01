@@ -87,12 +87,11 @@
       if (type) {
         var select = form.querySelector('select[name="enquiry_type"]');
         if (select) {
-          for (var i = 0; i < select.options.length; i++) {
-            if (select.options[i].text.toLowerCase() === type.toLowerCase()) {
-              select.selectedIndex = i;
-              break;
-            }
-          }
+          // Match by position, not label, so the prefill also works on the
+          // translated pages where the option labels are not in English.
+          var order = ['acquisition', 'commission', 'exhibition', 'press', 'collaboration', 'other'];
+          var at = order.indexOf(type.toLowerCase());
+          if (at > -1 && select.options.length > at + 1) select.selectedIndex = at + 1;
         }
       }
       if (work) {

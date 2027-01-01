@@ -854,15 +854,27 @@
         if (/listed/i.test(s)) return 'Listed';
         return s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
       }
+      // Preview files are only requested once a visitor actually rests on a tile.
+      // Until then the <video> has no src, so the still underneath shows and no
+      // bandwidth is used. The short delay stops a cursor sweeping across the
+      // grid from requesting every file it passes. Touch screens have no hover,
+      // so they keep the still and play the work in the modal.
+      const previewTimers = new WeakMap();
+      const hoverQuery = window.matchMedia?.('(hover: hover)');
       function startTilePreview(tile) {
         const video = tile?.querySelector('[data-single-preview-video]');
         if (!video) return;
-        video.currentTime = 0;
-        video.play?.().catch(() => {});
+        clearTimeout(previewTimers.get(tile));
+        previewTimers.set(tile, setTimeout(() => {
+          if (!video.getAttribute('src')) video.src = video.dataset.src;
+          video.currentTime = 0;
+          video.play?.().catch(() => {});
+        }, 120));
       }
       function stopTilePreview(tile) {
+        clearTimeout(previewTimers.get(tile));
         const video = tile?.querySelector('[data-single-preview-video]');
-        if (!video) return;
+        if (!video || !video.getAttribute('src')) return;
         video.pause?.();
         video.currentTime = 0;
       }
@@ -1121,7 +1133,7 @@
             card.innerHTML =
               '<div class="wk2-tile-media">' +
                 '<img decoding="async" src="' + imgSrc + '" alt="' + (it.title || '').replace(/"/g, '&quot;') + ' still" loading="lazy">' +
-                (previewSrc ? '<video class="wk2-tile-preview" data-single-preview-video src="' + previewSrc + '" muted loop playsinline preload="metadata" aria-hidden="true"></video>' : '') +
+                (previewSrc ? '<video class="wk2-tile-preview" data-single-preview-video data-src="' + previewSrc + '" muted loop playsinline preload="none" aria-hidden="true"></video>' : '') +
                 (cluster ? '<div class="wk2-tile-overlay">' + cluster + '</div>' : '') +
               '</div>' +
               '<div class="wk2-tile-meta">' +
@@ -1132,9 +1144,9 @@
                 '</div>' +
               '</div>';
             if (previewSrc) {
-              card.addEventListener('mouseenter', () => startTilePreview(card));
+              card.addEventListener('mouseenter', () => { if (!hoverQuery || hoverQuery.matches) startTilePreview(card); });
               card.addEventListener('mouseleave', () => stopTilePreview(card));
-              card.addEventListener('focus', () => startTilePreview(card));
+              card.addEventListener('focus', () => { if (card.matches(':focus-visible')) startTilePreview(card); });
               card.addEventListener('blur', () => stopTilePreview(card));
             }
             singleGrid.appendChild(card);

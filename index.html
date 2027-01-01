@@ -158,7 +158,12 @@
             <p class="sn-hero-sub">
               <em data-i18n="home.hero.subtitle">3D, AI and interactive installations.</em>
             </p>
+            <div class="sn-hero-meta">
             <p class="sn-hero-cred" data-i18n-html="home.hero.cred">Exhibited at <strong>Venice Biennale</strong>, ART SG, ArtScience Museum, Paris Photo, Taipei Dangdai</p>
+            <!-- Current showing. Hidden automatically after data-end-date; remove or replace when the show closes. -->
+            <p class="sn-hero-cred sn-hero-onview" data-end-date="2027-05-09"><a href="/works/meet-eva-here/" data-i18n="home.hero.onview">Hello Eva on view at Knitting Circle, Hangzhou, until May 9, 2027</a></p>
+            <script>(function(){var n=document.querySelector('.sn-hero-onview[data-end-date]');if(n&&Date.now()>Date.parse(n.getAttribute('data-end-date')+'T23:59:59+08:00'))n.hidden=true;})();</script>
+            </div>
           </div>
           <div class="sn-hero-type sn-hero-type-invert" data-parallax="-0.10" aria-hidden="true">
             <figure class="sn-hero-invert-bg" aria-hidden="true" data-hero-invert-bg></figure>

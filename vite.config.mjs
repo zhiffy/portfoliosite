@@ -42,7 +42,6 @@ const cleanRoutes = {
   "/works/": "works.html",
   "/works/available/": "works-available.html",
   "/works/unsilvered/": "unsilvered.html",
-  "/works/unsilvered/book/": "unsilvered-booking.html",
   "/works/after-ophelia/": "after-ophelia.html",
   "/works/the-bubble-we-call-home/": "the-bubble-we-call-home.html",
   "/works/by-proxy/": "by-proxy.html",

@@ -10,6 +10,14 @@
 [build.environment]
   NODE_VERSION = "20"
 
+# Deploy previews only. The value stored in Netlify for this context is the
+# variable's own name, which the secret scan then finds throughout the repo.
+# This is not a key, and stays under four characters so the scan does not
+# search for it. Production keeps the real one from Netlify's settings,
+# and newsletter sign-ups are not expected to work inside previews.
+[context.deploy-preview.environment]
+  TURNSTILE_SECRET = "off"
+
 # Serverless functions. by-proxy-listings.js self-routes to /api/by-proxy-listings
 # via its exported config.path, so no extra redirect rule is needed.
 # It reads the OPENSEA_API_KEY environment variable (set in Netlify site settings).

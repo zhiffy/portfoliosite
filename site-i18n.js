@@ -41,6 +41,7 @@
     'controls.mouseEffectTitle': 'Toggle mouse effect',
     'home.hero.subtitle': '3D, AI and interactive installations.',
     'home.hero.cred': 'Exhibited at <strong>Venice Biennale</strong>, ART SG, ArtScience Museum, Paris Photo, Taipei Dangdai',
+    'home.hero.onview': 'Hello Eva on view at Knitting Circle, Hangzhou, until May 9, 2027',
     'home.heroMedia.whirlwind.title': 'Whirlwind of the Waking Dream',
     'home.heroMedia.whirlwind.meta': '2024 / 3D / generative',
     'home.heroMedia.whirlwind.label': 'Whirlwind of the Waking Dream - 3D generative video',
@@ -170,6 +171,7 @@
       'controls.mouseEffectTitle': '切换鼠标效果',
       'home.hero.subtitle': '3D、AI 与互动装置。',
       'home.hero.cred': '曾展出于 <strong>Venice Biennale</strong>、ART SG、ArtScience Museum、Paris Photo、Taipei Dangdai',
+      'home.hero.onview': '《你好，伊娃》（Hello Eva）于杭州编圆（Knitting Circle）展出至2027年5月9日',
       'home.heroMedia.whirlwind.meta': '2024 / 3D / 生成式',
       'home.heroMedia.afterOphelia.meta': '2025 / 互动 AI / 版画系列',
       'home.heroMedia.meetEva.meta': '2024-2025 / AI 伴侣 / 装置',
@@ -297,6 +299,7 @@
       'controls.mouseEffectTitle': '切換滑鼠效果',
       'home.hero.subtitle': '3D、AI 與互動裝置。',
       'home.hero.cred': '曾展出於 <strong>Venice Biennale</strong>、ART SG、ArtScience Museum、Paris Photo、Taipei Dangdai',
+      'home.hero.onview': '《你好，伊娃》（Hello Eva）於杭州編圓（Knitting Circle）展出至2027年5月9日',
       'home.eras.kicker': '實踐',
       'home.eras.title': '三個階段',
       'home.eras.lede': '我從<span class="sn-era-term" data-era="fashion"><em>時尚攝影</em></span>起步。自 2020 年起，我一直在 <span class="sn-era-term" data-era="3d"><em>3D 與虛擬人類</em></span>領域創作，並自 2023 年起也開始製作關於我們如何與機器互動、如何在機器周圍行動的<span class="sn-era-term" data-era="ai"><em>互動裝置</em></span>。',
@@ -1329,7 +1332,9 @@
     } else {
       target.pathname = base + meta.pathSlug + '/';
     }
-    target.search = '';
+    // Keep the link's own query (enquiry prefill such as ?type=Acquisition&work=...);
+    // only the homepage-style language parameter is dropped on content pages.
+    target.searchParams.delete('lang');
     return localizeHref(target.href);
   }
 
