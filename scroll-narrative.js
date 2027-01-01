@@ -244,22 +244,34 @@
     return text(item[field + 'Key'], item[field] || '');
   }
 
-  function makeHeroMediaNode(item) {
+  // Attach the video files to a hero <video>. Until this runs, the node shows its
+  // poster and requests nothing.
+  function attachHeroVideoSources(video, item) {
+    if (!video || !item || video.dataset.heroSourcesAttached === 'true') return;
+    video.dataset.heroSourcesAttached = 'true';
+    const sources = item.sources || [{ src: item.src, type: 'video/mp4' }];
+    sources.forEach((entry) => {
+      const source = document.createElement('source');
+      source.src = entry.src;
+      source.type = entry.type;
+      video.appendChild(source);
+    });
+    video.preload = 'auto';
+    video.autoplay = true;
+    try { video.load(); } catch (error) {}
+  }
+
+  function makeHeroMediaNode(item, deferSources) {
     if (item.type === 'video') {
       const video = document.createElement('video');
       video.className = 'sn-hero-media-asset';
-      video.autoplay = true;
       video.muted = true;
       video.loop = true;
       video.playsInline = true;
-      video.preload = 'auto';
+      video.preload = 'none';
       video.setAttribute('aria-label', heroItemText(item, 'label'));
       if (item.poster) video.poster = item.poster;
-
-      const source = document.createElement('source');
-      source.src = item.src;
-      source.type = 'video/mp4';
-      video.appendChild(source);
+      if (!deferSources) attachHeroVideoSources(video, item);
       return video;
     }
 
@@ -272,9 +284,9 @@
     return img;
   }
 
-  function renderHeroMediaLayer(layer, item) {
+  function renderHeroMediaLayer(layer, item, deferSources) {
     if (!layer || !item) return;
-    layer.replaceChildren(makeHeroMediaNode(item));
+    layer.replaceChildren(makeHeroMediaNode(item, deferSources));
     layer.dataset.heroMediaType = item.type;
   }
 
@@ -480,6 +492,7 @@
     const activeLayer = heroMediaLayers[heroLayerIndex];
     const video = activeLayer ? activeLayer.querySelector('video') : null;
     if (!video || document.hidden || typeof video.play !== 'function') return;
+    if (!video.querySelector('source') && !video.getAttribute('src')) return; // files still deferred
     video.muted = true;
     video.loop = true;
     video.playsInline = true;
@@ -573,7 +586,7 @@
     });
   }
 
-  function setHeroMedia(index, immediate = false) {
+  function setHeroMedia(index, immediate = false, deferSources = false) {
     if (!heroMediaLayers.length || !heroMediaItems.length) return;
     const safeIndex = (index + heroMediaItems.length) % heroMediaItems.length;
     const item = heroMediaItems[safeIndex];
@@ -583,7 +596,7 @@
     const nextLayer = heroMediaLayers[nextLayerIndex];
 
     heroMediaIndex = safeIndex;
-    renderHeroMediaLayer(nextLayer, item);
+    renderHeroMediaLayer(nextLayer, item, deferSources);
     setHeroMediaText(item);
     applyHeroMediaLayout();
     setHeroMediaProgress(lastHeroProgress);
@@ -598,8 +611,43 @@
     window.setTimeout(pauseInactiveHeroVideos, 480);
   }
 
+  // Swap to the next hero video while the hero is off screen. Its files are only
+  // requested when the visitor comes back towards the hero (loadDeferredHeroMedia),
+  // so someone who scrolls on and leaves never downloads it.
   function advanceHeroMedia() {
-    setHeroMedia(heroMediaIndex + 1);
+    setHeroMedia(heroMediaIndex + 1, false, true);
+  }
+
+  function loadDeferredHeroMedia() {
+    const activeLayer = heroMediaLayers[heroLayerIndex];
+    const video = activeLayer ? activeLayer.querySelector('video') : null;
+    if (!video || video.querySelector('source') || video.getAttribute('src')) return;
+    attachHeroVideoSources(video, heroMediaItems[heroMediaIndex]);
+    playActiveHeroVideo();
+  }
+
+  // The first video is already in the page's HTML and already loading. Keep that
+  // element instead of rebuilding it, which used to download the same video twice,
+  // and reuse its files whenever the rotation comes back round to it.
+  function adoptInitialHeroMedia() {
+    const layer = heroMediaLayers[heroLayerIndex];
+    const video = layer ? layer.querySelector('video') : null;
+    const sources = video ? Array.from(video.querySelectorAll('source[src]')) : [];
+    const item = heroMediaItems[0];
+    if (!sources.length || !item || item.type !== 'video') return false;
+    item.sources = sources.map((source) => ({
+      src: source.getAttribute('src'),
+      type: source.getAttribute('type') || 'video/mp4'
+    }));
+    if (video.getAttribute('poster')) item.poster = video.getAttribute('poster');
+    video.dataset.heroSourcesAttached = 'true';
+    video.setAttribute('aria-label', heroItemText(item, 'label'));
+    layer.dataset.heroMediaType = item.type;
+    setHeroMediaText(item);
+    applyHeroMediaLayout();
+    setHeroMediaProgress(lastHeroProgress);
+    window.setTimeout(playActiveHeroVideo, 60);
+    return true;
   }
 
   function preloadHeroMedia() {
@@ -612,13 +660,23 @@
 
   function setupHeroMedia() {
     if (!heroMediaLayers.length || !heroMediaItems.length) return;
-    setHeroMedia(0, true);
+    if (!adoptInitialHeroMedia()) setHeroMedia(0, true);
     preloadHeroMedia();
     if (heroPanel && 'IntersectionObserver' in window) {
       const heroObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => updateHeroExitState(entry.isIntersecting));
       }, { threshold: 0 });
       heroObserver.observe(heroPanel);
+      // Fires when the hero comes back within one screen, so the next video has a
+      // head start before it is visible.
+      let heroWasNear = null;
+      const heroNearObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (heroWasNear === false && entry.isIntersecting) loadDeferredHeroMedia();
+          heroWasNear = entry.isIntersecting;
+        });
+      }, { threshold: 0, rootMargin: '100%' });
+      heroNearObserver.observe(heroPanel);
     }
     document.addEventListener('visibilitychange', playActiveHeroVideo);
     window.addEventListener('pointermove', playActiveHeroVideo, { passive: true });
@@ -636,6 +694,7 @@
       return;
     }
     if (heroWasVisible && !isVisible) advanceHeroMedia();
+    if (!heroWasVisible && isVisible) loadDeferredHeroMedia();
     heroWasVisible = isVisible;
   }
 
