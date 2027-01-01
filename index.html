@@ -184,7 +184,9 @@
             <div class="sn-plate sn-plate-video sn-hero-plate-tile" data-hero-media-tile>
               <div class="sn-hero-media-layer is-active" data-hero-media-layer aria-hidden="false">
                 <video class="sn-hero-media-asset" poster="/assets/one-of-ones/whirlwind-of-the-waking-dream.webp" autoplay muted loop playsinline preload="metadata" aria-label="Whirlwind of the Waking Dream video">
-                  <source src="/assets/one-of-ones/videos/whirlwind-of-the-waking-dream-hero.mp4" type="video/mp4">
+                  <!-- scroll-narrative.js keeps this element and these files, so the video is fetched once. -->
+                  <source src="/assets/one-of-ones/videos/whirlwind-of-the-waking-dream-hero-v2-av1.mp4" type="video/mp4; codecs=&quot;av01.0.08M.10&quot;">
+                  <source src="/assets/one-of-ones/videos/whirlwind-of-the-waking-dream-hero-v2-h264.mp4" type="video/mp4">
                 </video>
               </div>
               <div class="sn-hero-media-layer" data-hero-media-layer aria-hidden="true"></div>
@@ -646,7 +648,7 @@
 
   <script src="/nav-writing.js?v=20261022-writing-menu"></script>
   <script src="/site-i18n.js?v=20261122-statement"></script>
-  <script src="/scroll-narrative.js?v=20260629-writing-vertical"></script>
+  <script src="/scroll-narrative.js?v=20270101-hero-once"></script>
   <script src="/fluid-renderer.js?v=20261019-artwork-exclusion"></script>
   <script src="/subscribe.js?v=20260814-deferred-recaptcha"></script>
 </body>
